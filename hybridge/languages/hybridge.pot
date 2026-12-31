@@ -35,8 +35,12 @@ msgstr ""
 msgid "11080"
 msgstr ""
 
+#: tmainform.editudpport.hint
+msgid "Port or Port_Start-Port_End"
+msgstr ""
+
 #: tmainform.editudpport.text
-msgid "18443"
+msgid "39657"
 msgstr ""
 
 #: tmainform.hint
@@ -52,7 +56,7 @@ msgid "DOWN"
 msgstr ""
 
 #: tmainform.label2.caption
-msgid "Server port"
+msgid "Server port(s)"
 msgstr ""
 
 #: tmainform.label3.caption
@@ -64,7 +68,7 @@ msgid "Server Mask"
 msgstr ""
 
 #: tmainform.label5.caption
-msgid "URI for insertion into the client (NekoBox, etc.)"
+msgid "URI to insert into clients (Exclave, etc.)"
 msgstr ""
 
 #: tmainform.label6.caption
@@ -116,5 +120,9 @@ msgstr ""
 
 #: tmainform.stopbtn.caption
 msgid "Stop"
+msgstr ""
+
+#: unit1.sconfigutarionfound
+msgid "The configuration has already been created! Overwrite?"
 msgstr ""
 

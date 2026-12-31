@@ -1,14 +1,14 @@
 object MainForm: TMainForm
-  Left = 320
+  Left = 315
   Height = 537
   Hint = 'Local port'
-  Top = 126
-  Width = 617
+  Top = 125
+  Width = 624
   ActiveControl = EditServerIP
   Anchors = [akTop]
   Caption = 'HyBridge'
   ClientHeight = 537
-  ClientWidth = 617
+  ClientWidth = 624
   SessionProperties = 'Left;SaveDialog1.InitialDir;Top;Width;Height'
   LCLVersion = '4.4.0.0'
   OnClose = FormClose
@@ -23,27 +23,11 @@ object MainForm: TMainForm
     Left = 140
     Height = 37
     Top = 8
-    Width = 248
+    Width = 255
     Anchors = [akTop, akLeft, akRight]
     BorderSpacing.Left = 5
     BorderSpacing.Top = 8
     TabOrder = 0
-    OnKeyPress = EditServerIPKeyPress
-  end
-  object EditUDPPort: TEdit
-    AnchorSideLeft.Control = EditServerIP
-    AnchorSideTop.Control = EditServerIP
-    AnchorSideTop.Side = asrBottom
-    AnchorSideRight.Control = EditServerIP
-    AnchorSideRight.Side = asrBottom
-    Left = 140
-    Height = 37
-    Top = 48
-    Width = 248
-    Anchors = [akLeft, akRight]
-    BorderSpacing.Top = 4
-    TabOrder = 2
-    Text = '18443'
     OnKeyPress = EditServerIPKeyPress
   end
   object Label1: TLabel
@@ -67,10 +51,10 @@ object MainForm: TMainForm
     AnchorSideTop.Side = asrCenter
     Left = 8
     Height = 17
-    Top = 58
-    Width = 66
+    Top = 57
+    Width = 80
     BorderSpacing.Left = 8
-    Caption = 'Server port'
+    Caption = 'Server port(s)'
   end
   object Label4: TLabel
     AnchorSideLeft.Control = Owner
@@ -89,7 +73,7 @@ object MainForm: TMainForm
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = EditServerIP
     AnchorSideBottom.Side = asrBottom
-    Left = 392
+    Left = 399
     Height = 37
     Top = 8
     Width = 217
@@ -107,7 +91,7 @@ object MainForm: TMainForm
     Left = 8
     Height = 100
     Top = 417
-    Width = 601
+    Width = 608
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Left = 8
     BorderSpacing.Right = 8
@@ -126,7 +110,7 @@ object MainForm: TMainForm
     Left = 0
     Height = 20
     Top = 517
-    Width = 617
+    Width = 624
     Align = alBottom
     Caption = 'License: GPLv3   Author: alex_q_2000 (C) 2026   https://github.com/AKotov-dev/HyBridge'
     Font.Color = clGray
@@ -140,7 +124,7 @@ object MainForm: TMainForm
     AnchorSideRight.Control = Memo1
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = Memo1
-    Left = 392
+    Left = 399
     Height = 40
     Top = 375
     Width = 217
@@ -156,19 +140,18 @@ object MainForm: TMainForm
     Left = 8
     Height = 17
     Top = 398
-    Width = 276
+    Width = 225
     Anchors = [akLeft, akBottom]
     BorderSpacing.Bottom = 2
-    Caption = 'URI for insertion into the client (NekoBox, etc.)'
+    Caption = 'URI to insert into clients (Exclave, etc.)'
   end
   object BarcodeQR1: TBarcodeQR
     AnchorSideLeft.Control = CreateBtn
-    AnchorSideTop.Control = EditUDPPort
     AnchorSideRight.Control = Owner
     AnchorSideRight.Side = asrBottom
     AnchorSideBottom.Control = SpeedDownEdit
     AnchorSideBottom.Side = asrBottom
-    Left = 392
+    Left = 399
     Height = 284
     Top = 53
     Width = 217
@@ -181,17 +164,15 @@ object MainForm: TMainForm
   object MaskBox: TComboBox
     AnchorSideLeft.Control = Label4
     AnchorSideLeft.Side = asrBottom
-    AnchorSideTop.Control = EditUDPPort
     AnchorSideTop.Side = asrBottom
     AnchorSideRight.Control = EditServerIP
     AnchorSideRight.Side = asrBottom
     Left = 84
     Height = 37
     Top = 87
-    Width = 304
+    Width = 311
     Anchors = [akLeft, akRight]
     BorderSpacing.Left = 5
-    BorderSpacing.Top = 4
     ItemHeight = 0
     ItemIndex = 6
     Items.Strings = (
@@ -301,7 +282,7 @@ object MainForm: TMainForm
     ShowHint = True
     TabOrder = 6
     Text = '11080'
-    OnKeyPress = EditServerIPKeyPress
+    OnKeyPress = EditLocalMixedKeyPress
   end
   object Shape1: TShape
     AnchorSideLeft.Control = Owner
@@ -474,7 +455,7 @@ object MainForm: TMainForm
     AnchorSideTop.Control = SpeedDownEdit
     AnchorSideTop.Side = asrCenter
     AnchorSideRight.Control = SpeedDownEdit
-    Left = 246
+    Left = 253
     Height = 17
     Top = 310
     Width = 42
@@ -499,14 +480,14 @@ object MainForm: TMainForm
     ParentShowHint = False
     ShowHint = True
     TabOrder = 9
-    OnKeyPress = EditServerIPKeyPress
+    OnKeyPress = EditLocalMixedKeyPress
   end
   object SpeedDownEdit: TEdit
     AnchorSideTop.Control = SpeedUPEdit
     AnchorSideTop.Side = asrCenter
     AnchorSideRight.Control = EditServerIP
     AnchorSideRight.Side = asrBottom
-    Left = 293
+    Left = 300
     Height = 37
     Hint = 'Mbps'
     Top = 300
@@ -516,7 +497,7 @@ object MainForm: TMainForm
     ParentShowHint = False
     ShowHint = True
     TabOrder = 10
-    OnKeyPress = EditServerIPKeyPress
+    OnKeyPress = EditLocalMixedKeyPress
   end
   object SpeedAuto: TCheckBox
     AnchorSideLeft.Control = Owner
@@ -543,7 +524,7 @@ object MainForm: TMainForm
     Left = 8
     Height = 65
     Top = 131
-    Width = 380
+    Width = 387
     Anchors = [akLeft, akRight]
     AutoFill = True
     BorderSpacing.Left = 8
@@ -557,7 +538,7 @@ object MainForm: TMainForm
     ChildSizing.Layout = cclLeftToRightThenTopToBottom
     ChildSizing.ControlsPerLine = 2
     ClientHeight = 47
-    ClientWidth = 378
+    ClientWidth = 385
     Columns = 2
     ItemIndex = 0
     Items.Strings = (
@@ -570,7 +551,7 @@ object MainForm: TMainForm
     AnchorSideTop.Control = EditLocalMixed
     AnchorSideTop.Side = asrCenter
     AnchorSideRight.Control = DNSProtoBox
-    Left = 262
+    Left = 269
     Height = 17
     Top = 269
     Width = 26
@@ -583,7 +564,7 @@ object MainForm: TMainForm
     AnchorSideTop.Side = asrCenter
     AnchorSideRight.Control = EditServerIP
     AnchorSideRight.Side = asrBottom
-    Left = 293
+    Left = 300
     Height = 37
     Hint = 'Protocol selection'
     Top = 259
@@ -615,6 +596,29 @@ object MainForm: TMainForm
     Caption = '-------'
     Font.Style = [fsBold]
     ParentFont = False
+  end
+  object EditUDPPort: TComboBox
+    AnchorSideLeft.Control = EditServerIP
+    AnchorSideRight.Control = EditServerIP
+    AnchorSideRight.Side = asrBottom
+    Left = 140
+    Height = 37
+    Hint = 'Port or Port_Start-Port_End'
+    Top = 47
+    Width = 255
+    Anchors = [akLeft, akRight]
+    ItemHeight = 0
+    Items.Strings = (
+      '39657'
+      '20000-25000'
+      '25000-30000'
+      '30000-50000'
+    )
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 2
+    Text = '39657'
+    OnKeyPress = EditUDPPortKeyPress
   end
   object SaveDialog1: TSaveDialog
     FileName = 'hybridge-config.tar.gz'

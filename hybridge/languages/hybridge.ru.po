@@ -45,8 +45,12 @@ msgstr ""
 msgid "11080"
 msgstr ""
 
+#: tmainform.editudpport.hint
+msgid "Port or Port_Start-Port_End"
+msgstr "Порт или Порт_Начальный-Порт_Конечный"
+
 #: tmainform.editudpport.text
-msgid "18443"
+msgid "39657"
 msgstr ""
 
 #: tmainform.hint
@@ -62,8 +66,8 @@ msgid "DOWN"
 msgstr ""
 
 #: tmainform.label2.caption
-msgid "Server port"
-msgstr "Порт сервера"
+msgid "Server port(s)"
+msgstr "Порт(ы) сервера"
 
 #: tmainform.label3.caption
 msgid "DNS"
@@ -74,8 +78,8 @@ msgid "Server Mask"
 msgstr "Маска сервера"
 
 #: tmainform.label5.caption
-msgid "URI for insertion into the client (NekoBox, etc.)"
-msgstr "URI для вставки в клиент (NekoBox, и т.п.)"
+msgid "URI to insert into clients (Exclave, etc.)"
+msgstr "URI для вставки в клиенты (Exclave и т.п.)"
 
 #: tmainform.label6.caption
 msgid "---Client: Bypass"
@@ -127,3 +131,7 @@ msgstr "Лицензия: GPLv3   Автор: alex_q_2000 (C) 2026   https://git
 #: tmainform.stopbtn.caption
 msgid "Stop"
 msgstr "Стоп"
+
+#: unit1.sconfigutarionfound
+msgid "The configuration has already been created! Overwrite?"
+msgstr "Конфигурации клиента и сервера уже созданы. Перезаписать?"

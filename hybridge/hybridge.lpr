@@ -18,7 +18,7 @@ uses
 
 begin
   RequireDerivedFormResource := True;
-  Application.Title:='HyBridge v0.6';
+  Application.Title:='HyBridge v0.7';
   Application.Scaled:=True;
   {$PUSH}
   {$WARN 5044 OFF}

@@ -15,6 +15,7 @@ type
   TMainForm = class(TForm)
     BarcodeQR1: TBarcodeQR;
     BypassBox: TComboBox;
+    EditUDPPort: TComboBox;
     DNSProtoBox: TComboBox;
     Label3: TLabel;
     Label8: TLabel;
@@ -30,7 +31,6 @@ type
     MaskBox: TComboBox;
     CreateBtn: TBitBtn;
     CopyBtn: TBitBtn;
-    EditUDPPort: TEdit;
     EditServerIP: TEdit;
     Label1: TLabel;
     Label2: TLabel;
@@ -44,7 +44,9 @@ type
     StaticText1: TStaticText;
     procedure CopyBtnClick(Sender: TObject);
     procedure CreateBtnClick(Sender: TObject);
+    procedure EditLocalMixedKeyPress(Sender: TObject; var Key: char);
     procedure EditServerIPKeyPress(Sender: TObject; var Key: char);
+    procedure EditUDPPortKeyPress(Sender: TObject; var Key: char);
     procedure FormClose(Sender: TObject; var CloseAction: TCloseAction);
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -54,6 +56,7 @@ type
     procedure StopBtnClick(Sender: TObject);
     procedure LoadConfiguration;
     procedure CreateClientConfig(AUTH_PASS, OBFS_PASS: string);
+    procedure CreateResetFirewallScript;
     procedure SaveSettings;
     procedure LoadSettings;
 
@@ -65,6 +68,9 @@ type
 
 var
   MainForm: TMainForm;
+
+resourcestring
+  SConfigutarionFound = 'The configuration has already been created! Overwrite?';
 
 implementation
 
@@ -100,6 +106,69 @@ begin
   end;
 end;
 
+// Аварийный скрипт сброса цепочек правил port hopping
+procedure TMainForm.CreateResetFirewallScript;
+var
+  S: TStringList;
+begin
+  S := TStringList.Create;
+
+  S.Add('#!/bin/bash');
+  S.Add('');
+
+  S.Add('# Hysteria2 iptables cleanup utility');
+  S.Add('#');
+  S.Add('# Removes stale HYSTERIA-* NAT chains and all references to them');
+  S.Add('# from both IPv4 (iptables) and IPv6 (ip6tables) rules.');
+  S.Add('#');
+  S.Add('# This may be necessary when Hysteria2 fails to restart with port hopping');
+  S.Add('# enabled, reporting "Chain already exists" while creating its NAT rules.');
+  S.Add('# In some cases, systemctl restart may leave stale chains behind,');
+  S.Add('# even though a separate stop followed by start cleans them correctly.');
+  S.Add('#');
+  S.Add('# Run this script manually before starting Hysteria2 again.');
+  S.Add('# It does not modify unrelated firewall chains or rules.');
+
+  S.Add('');
+  S.Add('systemctl stop hysteria-server');
+  S.Add('');
+
+  S.Add('for bin in iptables ip6tables; do');
+  S.Add('    command -v "$bin" >/dev/null 2>&1 || continue');
+  S.Add('');
+  S.Add('    echo "Cleaning $bin NAT..."');
+  S.Add('');
+  S.Add('    # Remove all references to HYSTERIA-* chains');
+  S.Add('    while read -r chain; do');
+  S.Add('        [ -n "$chain" ] || continue');
+  S.Add('');
+  S.Add('        "$bin" -t nat -S "$chain" 2>/dev/null |');
+  S.Add('        awk ''/-j HYSTERIA-/ {$1="-D"; print}'' |');
+  S.Add('        while read -r rule; do');
+  S.Add('            read -r -a args <<< "$rule"');
+  S.Add('            "$bin" -t nat "${args[@]}" 2>/dev/null');
+  S.Add('        done');
+  S.Add('    done < <("$bin" -t nat -S | awk ''/^-N / {print $2} /^-P / {print $2}'')');
+  S.Add('');
+  S.Add('    # Flush and delete HYSTERIA-* chains');
+  S.Add('    while read -r chain; do');
+  S.Add('        [ -n "$chain" ] || continue');
+  S.Add('');
+  S.Add('        echo "Removing $chain..."');
+  S.Add('        "$bin" -t nat -F "$chain" &&');
+  S.Add('        "$bin" -t nat -X "$chain"');
+  S.Add('    done < <("$bin" -t nat -S | awk ''/^-N HYSTERIA-/ {print $2}'')');
+  S.Add('');
+  S.Add('done');
+  S.Add('');
+  S.Add('echo "Firewall cleanup completed."');
+
+  S.SaveToFile(GetUserDir +
+    '.config/hybridge/config/server/etc/hysteria/reset-firewall.sh');
+
+  StartProcess('chmod +x ' + GetUserDir +
+    '.config/hybridge/config/server/etc/hysteria/reset-firewall.sh');
+end;
 
 //Загрузка настроек формы
 procedure TMainForm.LoadSettings;
@@ -248,17 +317,12 @@ begin
     Conf.Add('    {');
     Conf.Add('      "tag": "remote",');
     Conf.Add('      "type": "' + DNSProtoBox.Text + '",');
-    Conf.Add('      "server": "1.0.0.1"');
-    Conf.Add('    },');
-    Conf.Add('    {');
-    Conf.Add('      "tag": "remote-fallback",');
-    Conf.Add('      "type": "' + DNSProtoBox.Text + '",');
-    Conf.Add('      "server": "8.8.4.4"');
+    Conf.Add('      "server": "1.0.0.1",');
+    Conf.Add('      "detour": "proxy"');
     Conf.Add('    },');
     Conf.Add('    {');
     Conf.Add('      "tag": "local",');
-    Conf.Add('      "type": "' + DNSProtoBox.Text + '",');
-    Conf.Add('      "server": "9.9.9.9"');
+    Conf.Add('      "type": "local"');
     Conf.Add('    }');
     Conf.Add('  ],');
     Conf.Add('');
@@ -269,7 +333,7 @@ begin
     if BypassBox.Text <> '.ru' then
       Conf.Add('      "domain_suffix": ["' + BypassBox.Text + '"],')
     else
-      Conf.Add('      "domain_suffix": [".ru", ".xn--p1ai"],');
+      Conf.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
 
     Conf.Add('      "server": "local"');
     Conf.Add('    }');
@@ -290,7 +354,14 @@ begin
     Conf.Add('    "type": "hysteria2",');
     Conf.Add('    "tag": "proxy",');
     Conf.Add('    "server": "' + EditServerIP.Text + '",');
-    Conf.Add('    "server_port": ' + EditUDPPort.Text + ',');
+
+    // Порты(ы) сервера
+    if Pos('-', EditUDPPort.Text) = 0 then
+      Conf.Add('    "server_port": ' + EditUDPPort.Text + ',')
+    else
+      Conf.Add('    "server_ports": ["' + StringReplace(EditUDPPort.Text,
+        '-', ':', [rfReplaceAll]) + '"],');
+
     Conf.Add('    "password": "' + AUTH_PASS + '",');
 
     //Скорость Manual/Auto
@@ -338,7 +409,7 @@ begin
     Conf.Add('],');
     Conf.Add('');
     Conf.Add('"route": {');
-    Conf.Add('  "default_domain_resolver": "remote",');
+    Conf.Add('  "default_domain_resolver": "local",');
     Conf.Add('');
     Conf.Add('  "rules": [');
     Conf.Add('    {');
@@ -347,7 +418,7 @@ begin
     if BypassBox.Text <> '.ru' then
       Conf.Add('      "domain_suffix": ["' + BypassBox.Text + '"],')
     else
-      Conf.Add('      "domain_suffix": [".ru", ".xn--p1ai"],');
+      Conf.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
 
     Conf.Add('      "outbound": "direct"');
     Conf.Add('    }');
@@ -396,8 +467,13 @@ begin
     // server
     EditServerIP.Text := GetJSONValue(config, 'outbounds[0].server');
 
-    // server_port UDP
+    // server_port / server_ports UDP
     EditUDPPort.Text := GetJSONValue(config, 'outbounds[0].server_port');
+    if Trim(EditUDPPort.Text) = '' then
+      EditUDPPort.Text := StringReplace(GetJSONValue(config,
+        'outbounds[0].server_ports[0]'), ':', '-', [rfReplaceAll]);
+
+    //  EditUDPPort.Text := GetJSONValue(config, 'outbounds[0].server_ports[0]');
 
     // Bypass
     BypassBox.Text := GetJSONValue(config, 'dns.rules[0].domain_suffix[0]');
@@ -474,17 +550,24 @@ var
 begin
   Application.ProcessMessages;
 
-  if (Trim(EditServerIP.Text) = '') or (Trim(EditUDPPort.Text) = '') or
-    (Trim(MaskBox.Text) = '') or (Trim(ByPassBox.Text) = '') or
-    (Trim(EditLocalMixed.Text) = '') or (Trim(DNSProtoBox.Text) = '') then Exit;
+  EditServerIP.Text := Trim(EditServerIP.Text);
+  EditUDPPort.Text := Trim(EditUDPPort.Text);
+  MaskBox.Text := Trim(MaskBox.Text);
+  ByPassBox.Text := Trim(ByPassBox.Text);
+  EditLocalMixed.Text := Trim(EditLocalMixed.Text);
+  DNSProtoBox.Text := Trim(DNSProtoBox.Text);
+  SpeedUPEdit.Text := Trim(SpeedUPEdit.Text);
+  SpeedDownEdit.Text := Trim(SpeedDownEdit.Text);
 
-  if SpeedAuto.Checked and ((Trim(SpeedUPEdit.Text) = '') or
-    (Trim(SpeedDownEdit.Text) = '')) then Exit;
+  if (EditServerIP.Text = '') or (EditUDPPort.Text = '') or
+    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') or
+    (DNSProtoBox.Text = '') then Exit;
+
+  if SpeedAuto.Checked and ((SpeedUPEdit.Text = '') or (SpeedDownEdit.Text = '')) then
+    Exit;
 
   if FileExists(GetUserDir + '.config/hybridge/config/server/etc/hysteria/cert.pem') then
-    if MessageDlg(
-      'Конфигурации клиента и сервера уже созданы. Пересоздать?',
-      mtWarning, [mbYes, mbNo], 0) <> mrYes then Exit;
+    if MessageDlg(SConfigutarionFound, mtWarning, [mbYes, mbNo], 0) <> mrYes then Exit;
 
   //Останавливаем сервис
   StopBtn.Click;
@@ -512,7 +595,7 @@ begin
       '-keyout ~/.config/hybridge/config/server/etc/hysteria/cert.pem -out ' +
       '~/.config/hybridge/config/server/etc/hysteria/cert.pem -subj "/CN=localhost"');
 
-    //Конфиг сервера
+    // Для диапазона портов
     Conf.Add('listen: :' + EditUDPPort.Text);
     Conf.Add('');
     Conf.Add('tls:');
@@ -567,6 +650,9 @@ begin
     Conf.SaveToFile(GetUserDir +
       '.config/hybridge/config/server/etc/hysteria/config.yaml');
 
+    // Создаём аварийный скрипт для сброса цепочек правил port hopping
+    CreateResetFirewallScript;
+
     //Создаём конфиг Клиента
     CreateClientConfig(AUTH_PASS, OBFS_PASS);
 
@@ -582,8 +668,9 @@ begin
       end;
 
       //Создаём архив cd ~/.config/hybridge/config/ && tar czf config.tar.gz ./config и выгружаем
-      StartProcess('chmod 644 ~/.config/hybridge/config/server/etc/hysteria/* ; ' +
-        'tar -zcf ~/.config/hybridge/hybridge-config.tar.gz -C ~/.config/hybridge config');
+      //   StartProcess('chmod 644 ~/.config/hybridge/config/server/etc/hysteria/* ; ' +
+      StartProcess(
+        'chmod -R u=rwX,go=rX ~/.config/hybridge; tar -zcf ~/.config/hybridge/hybridge-config.tar.gz -C ~/.config/hybridge config');
 
       CopyFile(GetUserDir + '.config/hybridge/hybridge-config.tar.gz',
         SaveDialog1.FileName, [cffOverwriteFile]);
@@ -597,17 +684,46 @@ begin
   end;
 end;
 
-//Ввод цифр и точек
+// Локальный порт - только цифры
+procedure TMainForm.EditLocalMixedKeyPress(Sender: TObject; var Key: char);
+begin
+  // Проверяем нажатую клавишу
+  case Key of
+    // Разрешаем цифры
+    '0'..'9': key := key;
+    // Разрешаем BackSpace
+    #8: key := key;
+      // Все прочие клавиши «гасим»
+    else
+      key := #0;
+  end;
+end;
+
+//IP-адрес серера: ввод цифр и точек
 procedure TMainForm.EditServerIPKeyPress(Sender: TObject; var Key: char);
 begin
   // Проверяем нажатую клавишу
   case Key of
     // Разрешаем цифры
     '0'..'9': key := key;
-    // Разрешаем десятичный разделитель (только точку)
-    '.', ',': key := '.';
-    // Разрешаем BackSpace
-    #8: key := key;
+    // Разрешаем BackSpace и '-', '.'
+    #8, '.': key := key;
+      // Все прочие клавиши «гасим»
+    else
+      key := #0;
+  end;
+end;
+
+
+// Порт(ы) сервера
+procedure TMainForm.EditUDPPortKeyPress(Sender: TObject; var Key: char);
+begin
+  // Проверяем нажатую клавишу
+  case Key of
+    // Разрешаем цифры
+    '0'..'9': key := key;
+    // Разрешаем BackSpace и '-'
+    #8, '-': key := key;
       // Все прочие клавиши «гасим»
     else
       key := #0;
@@ -686,12 +802,22 @@ procedure TMainForm.StartBtnClick(Sender: TObject);
 var
   config, AUTH_PASS, OBFS_PASS: string;
 begin
-  if (Trim(EditServerIP.Text) = '') or (Trim(EditUDPPort.Text) = '') or
-    (Trim(MaskBox.Text) = '') or (Trim(ByPassBox.Text) = '') or
-    (Trim(EditLocalMixed.Text) = '') or (Trim(DNSProtoBox.Text) = '') then Exit;
+  EditServerIP.Text := Trim(EditServerIP.Text);
+  EditUDPPort.Text := Trim(EditUDPPort.Text);
+  MaskBox.Text := Trim(MaskBox.Text);
+  ByPassBox.Text := Trim(ByPassBox.Text);
+  EditLocalMixed.Text := Trim(EditLocalMixed.Text);
+  DNSProtoBox.Text := Trim(DNSProtoBox.Text);
+  SpeedUPEdit.Text := Trim(SpeedUPEdit.Text);
+  SpeedDownEdit.Text := Trim(SpeedDownEdit.Text);
 
-  if SpeedAuto.Checked and ((Trim(SpeedUPEdit.Text) = '') or
-    (Trim(SpeedDownEdit.Text) = '')) then Exit;
+
+  if (EditServerIP.Text = '') or (EditUDPPort.Text = '') or
+    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') or
+    (DNSProtoBox.Text = '') then Exit;
+
+  if SpeedAuto.Checked and ((SpeedUPEdit.Text = '') or (SpeedDownEdit.Text = '')) then
+    Exit;
 
   config := GetUserDir + '.config/hybridge/config/client.json';
 
