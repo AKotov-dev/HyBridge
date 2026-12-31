@@ -27,6 +27,18 @@ The speed limit settings (UP/DOWN) are useful when configuring mobile devices or
   
 The system proxy is configured automatically. Supported DEs: Budgie, GNOME, MATE, Cinnamon, KDE. XFCE, LXDE and LXQt support system proxy mode when [XDE-Proxy-GUI](https://github.com/AKotov-dev/xde-proxy-gui) is installed.  
   
+### Port Hopping
+
+Starting with `v0.7`, HyBridge supports the use of a port range for connections (port hopping).
+
+The server must have `iptables` installed.
+
+To address possible issues with restarting `hysteria-server`, an emergency firewall cleanup script is included in the configuration export archive:
+
+`/etc/hysteria/reset-firewall.sh`
+
+The script removes stale Hysteria firewall chains that may prevent the service from restarting correctly.
+
 ### Note
 + QUIC traffic may be throttled or restricted by some ISPs in Russia. For this reason, HyBridge enables obfuscation by default. DNS-over-QUIC (DoQ) are not included in the DNS transport list, as they may not work reliably on affected networks.
 + If you modify the `Server` configuration (GUI), you must recreate both the Client and Server configurations. If only the client settings are changed, recreating both configurations is not required.
