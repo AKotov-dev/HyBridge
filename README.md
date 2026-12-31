@@ -30,7 +30,7 @@ The system proxy is configured automatically. Supported DEs: Budgie, GNOME, MATE
 ### Note
 + QUIC traffic may be throttled or restricted by some ISPs in Russia. For this reason, HyBridge enables obfuscation by default. DNS-over-QUIC (DoQ) are not included in the DNS transport list, as they may not work reliably on affected networks.
 + If you modify the `Server` configuration (GUI), you must recreate both the Client and Server configurations. If only the client settings are changed, recreating both configurations is not required.
-+ For Android smartphones, use the [NekoBox](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases) client. 
++ For Android smartphones, use the [Exclave](https://github.com/ExclaveNetwork/Exclave/releases) or [Hiddify](https://github.com/hiddify/hiddify-app/releases) client. 
 
 <details>
   <summary>DNS Transports...</summary>
