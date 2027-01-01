@@ -22,9 +22,6 @@
 {"hash":130025759,"name":"tmainform.speedauto.hint","sourcebytes":[77,97,110,117,97,108,47,65,117,116,111],"value":"Manual/Auto"},
 {"hash":196583360,"name":"tmainform.speedauto.caption","sourcebytes":[83,112,101,101,100,58,32,85,80],"value":"Speed: UP"},
 {"hash":211604402,"name":"tmainform.radiogroup1.caption","sourcebytes":[79,98,102,117,115,99,97,116,111,114],"value":"Obfuscator"},
-{"hash":18739,"name":"tmainform.label3.caption","sourcebytes":[68,78,83],"value":"DNS"},
-{"hash":261996206,"name":"tmainform.dnsprotobox.hint","sourcebytes":[80,114,111,116,111,99,111,108,32,115,101,108,101,99,116,105,111,110],"value":"Protocol selection"},
-{"hash":31392,"name":"tmainform.dnsprotobox.text","sourcebytes":[116,99,112],"value":"tcp"},
 {"hash":268435421,"name":"tmainform.label8.caption","sourcebytes":[45,45,45,45,45,45,45],"value":"-------"},
 {"hash":203415508,"name":"tmainform.editudpport.hint","sourcebytes":[80,111,114,116,32,111,114,32,80,111,114,116,95,83,116,97,114,116,45,80,111,114,116,95,69,110,100],"value":"Port or Port_Start-Port_End"},
 {"hash":3590535,"name":"tmainform.editudpport.text","sourcebytes":[51,57,54,53,55],"value":"39657"}

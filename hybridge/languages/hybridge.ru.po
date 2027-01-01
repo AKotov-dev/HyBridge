@@ -33,14 +33,6 @@ msgstr "Копировать URI в буфер"
 msgid "Create Client and Server"
 msgstr "Создать Клиент и Сервер"
 
-#: tmainform.dnsprotobox.hint
-msgid "Protocol selection"
-msgstr "Выбор протокола"
-
-#: tmainform.dnsprotobox.text
-msgid "tcp"
-msgstr ""
-
 #: tmainform.editlocalmixed.text
 msgid "11080"
 msgstr ""
@@ -68,10 +60,6 @@ msgstr ""
 #: tmainform.label2.caption
 msgid "Server port(s)"
 msgstr "Порт(ы) сервера"
-
-#: tmainform.label3.caption
-msgid "DNS"
-msgstr ""
 
 #: tmainform.label4.caption
 msgid "Server Mask"
@@ -135,3 +123,4 @@ msgstr "Стоп"
 #: unit1.sconfigutarionfound
 msgid "The configuration has already been created! Overwrite?"
 msgstr "Конфигурации клиента и сервера уже созданы. Перезаписать?"
+

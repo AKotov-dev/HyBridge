@@ -23,14 +23,6 @@ msgstr ""
 msgid "Create Client and Server"
 msgstr ""
 
-#: tmainform.dnsprotobox.hint
-msgid "Protocol selection"
-msgstr ""
-
-#: tmainform.dnsprotobox.text
-msgid "tcp"
-msgstr ""
-
 #: tmainform.editlocalmixed.text
 msgid "11080"
 msgstr ""
@@ -57,10 +49,6 @@ msgstr ""
 
 #: tmainform.label2.caption
 msgid "Server port(s)"
-msgstr ""
-
-#: tmainform.label3.caption
-msgid "DNS"
 msgstr ""
 
 #: tmainform.label4.caption

@@ -16,8 +16,6 @@ type
     BarcodeQR1: TBarcodeQR;
     BypassBox: TComboBox;
     EditUDPPort: TComboBox;
-    DNSProtoBox: TComboBox;
-    Label3: TLabel;
     Label8: TLabel;
     RadioGroup1: TRadioGroup;
     SpeedAuto: TCheckBox;
@@ -315,31 +313,12 @@ begin
     Conf.Add('"dns": {');
     Conf.Add('  "servers": [');
     Conf.Add('    {');
-    Conf.Add('      "tag": "remote",');
-    Conf.Add('      "type": "' + DNSProtoBox.Text + '",');
-    Conf.Add('      "server": "1.0.0.1",');
-    Conf.Add('      "detour": "proxy"');
-    Conf.Add('    },');
-    Conf.Add('    {');
     Conf.Add('      "tag": "local",');
     Conf.Add('      "type": "local"');
     Conf.Add('    }');
-    Conf.Add('  ],');
-    Conf.Add('');
-    Conf.Add('  "rules": [');
-    Conf.Add('    {');
-
-    //Поддержка зоны .рф
-    if BypassBox.Text <> '.ru' then
-      Conf.Add('      "domain_suffix": ["' + BypassBox.Text + '"],')
-    else
-      Conf.Add('      "domain_suffix": [".ru", ".su", ".xn--p1ai"],');
-
-    Conf.Add('      "server": "local"');
-    Conf.Add('    }');
-    Conf.Add('  ],');
-    Conf.Add('  "final": "remote"');
+    Conf.Add('  ]');
     Conf.Add('},');
+
     Conf.Add('');
     Conf.Add('"inbounds": [');
     Conf.Add('  {');
@@ -434,7 +413,6 @@ begin
     Conf.Add('      "outbound": "direct"');
     Conf.Add('    }');
     Conf.Add('  ],');
-    Conf.Add('');
     Conf.Add('  "final": "proxy"');
     Conf.Add('}');
     Conf.Add('}');
@@ -487,10 +465,10 @@ begin
     //  EditUDPPort.Text := GetJSONValue(config, 'outbounds[0].server_ports[0]');
 
     // Bypass
-    BypassBox.Text := GetJSONValue(config, 'dns.rules[0].domain_suffix[0]');
+    BypassBox.Text := GetJSONValue(config, 'route.rules[2].domain_suffix[0]');
 
     // DNS Protocol tcp/udp
-    DNSProtoBox.Text := GetJSONValue(config, 'dns.servers[0].type[0]');
+    // DNSProtoBox.Text := GetJSONValue(config, 'dns.servers[0].type[0]');
 
     // local_port SOCKS5
     EditLocalMixed.Text := GetJSONValue(config, 'inbounds[0].listen_port');
@@ -566,13 +544,12 @@ begin
   MaskBox.Text := Trim(MaskBox.Text);
   ByPassBox.Text := Trim(ByPassBox.Text);
   EditLocalMixed.Text := Trim(EditLocalMixed.Text);
-  DNSProtoBox.Text := Trim(DNSProtoBox.Text);
+  // DNSProtoBox.Text := Trim(DNSProtoBox.Text);
   SpeedUPEdit.Text := Trim(SpeedUPEdit.Text);
   SpeedDownEdit.Text := Trim(SpeedDownEdit.Text);
 
   if (EditServerIP.Text = '') or (EditUDPPort.Text = '') or
-    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') or
-    (DNSProtoBox.Text = '') then Exit;
+    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') then Exit;
 
   if SpeedAuto.Checked and ((SpeedUPEdit.Text = '') or (SpeedDownEdit.Text = '')) then
     Exit;
@@ -818,14 +795,13 @@ begin
   MaskBox.Text := Trim(MaskBox.Text);
   ByPassBox.Text := Trim(ByPassBox.Text);
   EditLocalMixed.Text := Trim(EditLocalMixed.Text);
-  DNSProtoBox.Text := Trim(DNSProtoBox.Text);
+  //DNSProtoBox.Text := Trim(DNSProtoBox.Text);
   SpeedUPEdit.Text := Trim(SpeedUPEdit.Text);
   SpeedDownEdit.Text := Trim(SpeedDownEdit.Text);
 
 
   if (EditServerIP.Text = '') or (EditUDPPort.Text = '') or
-    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') or
-    (DNSProtoBox.Text = '') then Exit;
+    (MaskBox.Text = '') or (ByPassBox.Text = '') or (EditLocalMixed.Text = '') then Exit;
 
   if SpeedAuto.Checked and ((SpeedUPEdit.Text = '') or (SpeedDownEdit.Text = '')) then
     Exit;

@@ -1,8 +1,8 @@
 object MainForm: TMainForm
-  Left = 315
+  Left = 560
   Height = 537
   Hint = 'Local port'
-  Top = 125
+  Top = 143
   Width = 624
   ActiveControl = EditServerIP
   Anchors = [akTop]
@@ -99,7 +99,7 @@ object MainForm: TMainForm
     Font.Name = 'Monospace'
     ParentFont = False
     ReadOnly = True
-    TabOrder = 12
+    TabOrder = 11
   end
   object StaticText1: TStaticText
     AnchorSideLeft.Control = Owner
@@ -117,7 +117,7 @@ object MainForm: TMainForm
     Font.Height = -11
     Font.Name = 'Sans'
     ParentFont = False
-    TabOrder = 13
+    TabOrder = 12
   end
   object CopyBtn: TBitBtn
     AnchorSideLeft.Control = CreateBtn
@@ -131,7 +131,7 @@ object MainForm: TMainForm
     Anchors = [akLeft, akRight, akBottom]
     BorderSpacing.Bottom = 2
     Caption = 'Copy URI to Clipboard'
-    TabOrder = 11
+    TabOrder = 10
     OnClick = CopyBtnClick
   end
   object Label5: TLabel
@@ -479,7 +479,7 @@ object MainForm: TMainForm
     Enabled = False
     ParentShowHint = False
     ShowHint = True
-    TabOrder = 9
+    TabOrder = 8
     OnKeyPress = EditLocalMixedKeyPress
   end
   object SpeedDownEdit: TEdit
@@ -496,7 +496,7 @@ object MainForm: TMainForm
     Enabled = False
     ParentShowHint = False
     ShowHint = True
-    TabOrder = 10
+    TabOrder = 9
     OnKeyPress = EditLocalMixedKeyPress
   end
   object SpeedAuto: TCheckBox
@@ -512,7 +512,7 @@ object MainForm: TMainForm
     Caption = 'Speed: UP'
     ParentShowHint = False
     ShowHint = True
-    TabOrder = 8
+    TabOrder = 7
     OnChange = SpeedAutoChange
   end
   object RadioGroup1: TRadioGroup
@@ -546,42 +546,6 @@ object MainForm: TMainForm
       'Gecko'
     )
     TabOrder = 4
-  end
-  object Label3: TLabel
-    AnchorSideTop.Control = EditLocalMixed
-    AnchorSideTop.Side = asrCenter
-    AnchorSideRight.Control = DNSProtoBox
-    Left = 269
-    Height = 17
-    Top = 269
-    Width = 26
-    Anchors = [akTop, akRight]
-    BorderSpacing.Right = 5
-    Caption = 'DNS'
-  end
-  object DNSProtoBox: TComboBox
-    AnchorSideTop.Control = EditLocalMixed
-    AnchorSideTop.Side = asrCenter
-    AnchorSideRight.Control = EditServerIP
-    AnchorSideRight.Side = asrBottom
-    Left = 300
-    Height = 37
-    Hint = 'Protocol selection'
-    Top = 259
-    Width = 95
-    Anchors = [akRight]
-    ItemHeight = 0
-    Items.Strings = (
-      'tcp'
-      'udp'
-      'h3'
-      'tls'
-      'https'
-    )
-    ParentShowHint = False
-    ShowHint = True
-    TabOrder = 7
-    Text = 'tcp'
   end
   object Label8: TLabel
     AnchorSideLeft.Control = BypassBox
