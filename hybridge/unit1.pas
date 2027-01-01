@@ -337,13 +337,15 @@ begin
 
     Conf.Add('      "server": "local"');
     Conf.Add('    }');
-    Conf.Add('  ]');
+    Conf.Add('  ],');
+    Conf.Add('  "final": "remote"');
     Conf.Add('},');
     Conf.Add('');
     Conf.Add('"inbounds": [');
     Conf.Add('  {');
     Conf.Add('    "type": "mixed",');
     Conf.Add('    "tag": "mixed-in",');
+    Conf.Add('    "listen": "127.0.0.1",');
     Conf.Add('    "set_system_proxy": true,');
     Conf.Add('    "listen_port": ' + EditLocalMixed.Text);
     Conf.Add('  }');
@@ -407,13 +409,22 @@ begin
     Conf.Add('    "tag": "direct"');
     Conf.Add('  }');
     Conf.Add('],');
+
     Conf.Add('');
     Conf.Add('"route": {');
     Conf.Add('  "default_domain_resolver": "local",');
     Conf.Add('');
     Conf.Add('  "rules": [');
-    Conf.Add('    {');
 
+    Conf.Add('    {');
+    Conf.Add('      "action": "sniff"');
+    Conf.Add('    },');
+    Conf.Add('    {');
+    Conf.Add('      "ip_is_private": true,');
+    Conf.Add('      "outbound": "direct"');
+    Conf.Add('    },');
+
+    Conf.Add('    {');
     //Поддержка зоны .рф
     if BypassBox.Text <> '.ru' then
       Conf.Add('      "domain_suffix": ["' + BypassBox.Text + '"],')
@@ -423,7 +434,6 @@ begin
     Conf.Add('      "outbound": "direct"');
     Conf.Add('    }');
     Conf.Add('  ],');
-    Conf.Add('');
     Conf.Add('  "final": "proxy"');
     Conf.Add('}');
     Conf.Add('}');
